@@ -9,19 +9,29 @@ namespace wfaSender
             button1.Click += ButtonAll_Click;
             button2.Click += ButtonAll_Click;
             checkBox1.Click += ButtonAll_Click;
-
+            label1.Click += ButtonAll_Click;
         }
 
         private void ButtonAll_Click(object? sender, EventArgs e)
         {
-            //MessageBox.Show(button1.Text);
+            ////MessageBox.Show(button1.Text);
+            //Button? button = (Button?)sender;
+            //MessageBox.Show(button.Text);
 
-            Button button = (Button)sender;
-            MessageBox.Show(button.Text);
+            //if (sender is Button) MessageBox.Show(((Button)sender).Text);
+            //if (sender is CheckBox) MessageBox.Show(((CheckBox)sender).Text);
 
+            //if (sender is Control) MessageBox.Show(((Control)sender).Text);
 
-            //TODO
+            //if (sender is Control)
+            //{
+            //    Control control = (Control)sender;
+            //    MessageBox.Show(control.Text);
+            //}
 
+            if (sender is Control control) MessageBox.Show(control.Text);
+
+            (sender as Button).Text += "*";
         }
     }
 }
