@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.7.34024.191
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "wfaGameTrainerAccount", "wfaGameTrainerAccount\wfaGameTrainerAccount.csproj", "{9F4699EE-5AB5-4295-BC89-411D7887EF0A}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{9F4699EE-5AB5-4295-BC89-411D7887EF0A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9F4699EE-5AB5-4295-BC89-411D7887EF0A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9F4699EE-5AB5-4295-BC89-411D7887EF0A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9F4699EE-5AB5-4295-BC89-411D7887EF0A}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {14CA55B5-BE26-4662-99D8-EC94807AB943}
+	EndGlobalSection
+EndGlobal
