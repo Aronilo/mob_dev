@@ -44,7 +44,9 @@
             ilSmall = new ImageList(components);
             splitter1 = new Splitter();
             treeView1 = new TreeView();
+            laStatus = new ToolStripStatusLabel();
             toolStrip1.SuspendLayout();
+            statusStrip1.SuspendLayout();
             panel1.SuspendLayout();
             SuspendLayout();
             // 
@@ -112,10 +114,11 @@
             // statusStrip1
             // 
             statusStrip1.ImageScalingSize = new Size(20, 20);
-            statusStrip1.Location = new Point(0, 946);
+            statusStrip1.Items.AddRange(new ToolStripItem[] { laStatus });
+            statusStrip1.Location = new Point(0, 929);
             statusStrip1.Name = "statusStrip1";
             statusStrip1.Padding = new Padding(2, 0, 21, 0);
-            statusStrip1.Size = new Size(1648, 22);
+            statusStrip1.Size = new Size(1648, 39);
             statusStrip1.TabIndex = 4;
             statusStrip1.Text = "statusStrip1";
             // 
@@ -126,9 +129,9 @@
             panel1.Controls.Add(treeView1);
             panel1.Dock = DockStyle.Fill;
             panel1.Location = new Point(0, 40);
-            panel1.Margin = new Padding(4, 4, 4, 4);
+            panel1.Margin = new Padding(4);
             panel1.Name = "panel1";
-            panel1.Size = new Size(1648, 906);
+            panel1.Size = new Size(1648, 889);
             panel1.TabIndex = 5;
             // 
             // lv
@@ -136,9 +139,9 @@
             lv.Dock = DockStyle.Fill;
             lv.LargeImageList = ilLarge;
             lv.Location = new Point(427, 0);
-            lv.Margin = new Padding(4, 4, 4, 4);
+            lv.Margin = new Padding(4);
             lv.Name = "lv";
-            lv.Size = new Size(1221, 906);
+            lv.Size = new Size(1221, 889);
             lv.SmallImageList = ilSmall;
             lv.TabIndex = 4;
             lv.UseCompatibleStateImageBehavior = false;
@@ -162,9 +165,9 @@
             // splitter1
             // 
             splitter1.Location = new Point(421, 0);
-            splitter1.Margin = new Padding(4, 4, 4, 4);
+            splitter1.Margin = new Padding(4);
             splitter1.Name = "splitter1";
-            splitter1.Size = new Size(6, 906);
+            splitter1.Size = new Size(6, 889);
             splitter1.TabIndex = 3;
             splitter1.TabStop = false;
             // 
@@ -172,10 +175,16 @@
             // 
             treeView1.Dock = DockStyle.Left;
             treeView1.Location = new Point(0, 0);
-            treeView1.Margin = new Padding(4, 4, 4, 4);
+            treeView1.Margin = new Padding(4);
             treeView1.Name = "treeView1";
-            treeView1.Size = new Size(421, 906);
+            treeView1.Size = new Size(421, 889);
             treeView1.TabIndex = 2;
+            // 
+            // toolStripStatusLabel1
+            // 
+            laStatus.Name = "toolStripStatusLabel1";
+            laStatus.Size = new Size(206, 30);
+            laStatus.Text = "toolStripStatusLabel1";
             // 
             // Form1
             // 
@@ -185,11 +194,13 @@
             Controls.Add(panel1);
             Controls.Add(statusStrip1);
             Controls.Add(toolStrip1);
-            Margin = new Padding(4, 4, 4, 4);
+            Margin = new Padding(4);
             Name = "Form1";
             Text = "Form1";
             toolStrip1.ResumeLayout(false);
             toolStrip1.PerformLayout();
+            statusStrip1.ResumeLayout(false);
+            statusStrip1.PerformLayout();
             panel1.ResumeLayout(false);
             ResumeLayout(false);
             PerformLayout();
@@ -211,5 +222,6 @@
         private TreeView treeView1;
         private ImageList ilLarge;
         private ImageList ilSmall;
+        private ToolStripStatusLabel laStatus;
     }
 }
