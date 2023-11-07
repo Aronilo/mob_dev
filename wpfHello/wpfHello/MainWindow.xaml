@@ -1,0 +1,33 @@
+﻿<Window x:Class="wpfHello.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:wpfHello"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="450" Width="800">
+    <Grid>
+        <Button Content="Button" HorizontalAlignment="Left" Margin="40,34,0,0" VerticalAlignment="Top" Height="92" Width="198" RenderTransformOrigin="0.5,0.5" Click="Button_Click">
+            <Button.RenderTransform>
+                <TransformGroup>
+                    <ScaleTransform/>
+                    <SkewTransform/>
+                    <RotateTransform Angle="15.628"/>
+                    <TranslateTransform/>
+                </TransformGroup>
+            </Button.RenderTransform>
+        </Button>
+        <Border BorderBrush="Black" BorderThickness="1" Margin="311,110,280,204">
+            <Border.Background>
+                <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                    <GradientStop Color="#FF1D15C9"/>
+                    <GradientStop Color="#FF196BCC" Offset="0.965"/>
+                    <GradientStop Color="#FF13E1EF"/>
+                    <GradientStop Color="#FFEA14E5" Offset="0.435"/>
+                </LinearGradientBrush>
+            </Border.Background>
+        </Border>
+        <Button x:Name="buStart" Content="Button" HorizontalAlignment="Left" Margin="99,197,0,0" VerticalAlignment="Top" Height="72" Width="161"/>
+
+    </Grid>
+</Window>
