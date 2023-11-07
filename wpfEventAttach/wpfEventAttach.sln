@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.7.34024.191
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "wpfEventAttach", "wpfEventAttach\wpfEventAttach.csproj", "{688F1777-F6EA-4C25-8223-3AE2BB1BBF58}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{688F1777-F6EA-4C25-8223-3AE2BB1BBF58}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{688F1777-F6EA-4C25-8223-3AE2BB1BBF58}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{688F1777-F6EA-4C25-8223-3AE2BB1BBF58}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{688F1777-F6EA-4C25-8223-3AE2BB1BBF58}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {6664537B-7D7C-451B-B54B-3F16CC13E578}
+	EndGlobalSection
+EndGlobal
