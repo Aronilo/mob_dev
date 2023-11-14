@@ -1,0 +1,22 @@
+﻿<Window x:Class="wpfImage.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:wpfImage"
+        mc:Ignorable="d"
+        Title="wpfImage" Height="450" Width="300">
+    <WrapPanel ItemHeight="100" ItemWidth="300">
+        <Image Source="Resources/754fa075092baf6acb76a11fb70bf4c5.jpg"/>
+        <Image Source="/Resources/c14c2dee5fb49eaa6702f8948a7ff97e.jpg" />
+        <!--просто берем и перетягиваем картинку сюда-->
+        <Button>
+            <StackPanel>
+                <Image Source="Resources/754fa075092baf6acb76a11fb70bf4c5.jpg"
+                       Height="70"/>
+                <TextBlock Text="Кнопка с картинкой"/>
+            </StackPanel>
+        </Button>
+    
+    </WrapPanel>
+</Window>

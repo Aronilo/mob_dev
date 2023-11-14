@@ -37,7 +37,7 @@ namespace wpfEventRoute
 
         private void All_MouseEnter(object sender, MouseEventArgs e)
         {
-
+            lbName.Items.Add($"All_MouseEnter \n sender= {sender} \n Source= {e.Source}");
         }
     }
 }
