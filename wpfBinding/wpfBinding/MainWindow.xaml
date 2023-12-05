@@ -1,0 +1,56 @@
+﻿<Window x:Class="wpfBinding.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:wpfBinding"
+        mc:Ignorable="d"
+        Title="wpfBinding" Height="450" Width="300">
+
+    <Window.Resources>
+        <local:Herro x:Key="myHerro" Name="Лера" Clan="Озвучарка"
+                     HP="40"/>
+        <local:HerroEx x:Key="myHerroAbu" Name="Абу" Description="Маленькая обезьянка"/>
+        
+
+    </Window.Resources>
+    
+    <StackPanel>
+        <TextBox x:Name="edFIO" Text="qwer"/>
+        <TextBlock Text="{Binding ElementName=edFIO, Path=Text}"/>
+        <TextBlock Text="{Binding ElementName=edFIO, Path=Text,
+            StringFormat=Привет\, {0} {0}!!!}"/>
+        <TextBlock Text="{Binding ElementName=edFIO, Path=Text.Length}"/>
+
+        <TextBox x:Name="edCaption"/>
+        <TextBlock x:Name="txtCaption" Background="LightBlue"/>
+
+        <StackPanel Background="LightPink">
+            <TextBlock Text="{Binding Source={StaticResource myHerro},
+                Path=Name}"/> 
+            <TextBlock Text="{Binding Source={StaticResource myHerro},
+                Path=Clan}"/> 
+            <TextBlock Text="{Binding Source={StaticResource myHerro},
+                Path=Description}"/>
+            <TextBlock Text="{Binding Source={StaticResource myHerro},
+                Path=HP}"/>
+            
+        </StackPanel>
+        <StackPanel Background="PeachPuff" 
+                    DataContext="{StaticResource myHerro}">
+            <TextBlock Text="{Binding Path=Name}"/>
+            <TextBlock Text="{Binding Path=Clan}"/>
+            <TextBlock Text="{Binding Path=Description}"/>
+            <TextBlock Text="{Binding Path=HP}"/>
+        </StackPanel>
+
+        <StackPanel Background="OliveDrab" 
+            DataContext="{StaticResource myHerroAbu}">
+            <TextBox Text="{Binding Path=Name}"/>
+            <TextBox Text="{Binding Path=Clan}"/>
+            <TextBox Text="{Binding Path=Description}"/>
+            <TextBox Text="{Binding Path=HP}"/>
+            <Button Content="Возьми меня" Click="Button_Click"/>
+        </StackPanel>
+    </StackPanel>
+</Window>
