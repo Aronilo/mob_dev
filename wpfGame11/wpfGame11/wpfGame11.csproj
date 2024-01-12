@@ -1,0 +1,26 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Remove="images\cat.png" />
+    <None Remove="images\pipe.png" />
+    <None Remove="images\pipe1.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="images\pipe.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="images\cat.png" />
+    <Resource Include="images\pipe1.png" />
+  </ItemGroup>
+
+</Project>
