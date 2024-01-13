@@ -3,78 +3,92 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 
-namespace PasswordGenerator
+class Program
 {
-    class Program
+    static void Main(string[] args)
     {
-        static void Main(string[] args)
+        // Ввод параметров с клавиатуры
+        Console.Write("Введите количество паролей: ");
+        int numberOfPasswords = int.Parse(Console.ReadLine());
+
+        Console.Write("Введите количество символов в пароле: ");
+        int passwordLength = int.Parse(Console.ReadLine());
+
+        Console.Write("Использовать цифры в пароле? (да/нет): ");
+        bool useDigits = Console.ReadLine().ToLower() == "да";
+
+        Console.Write("Использовать буквы маленькие в пароле? (да/нет): ");
+        bool useLowercaseLetters = Console.ReadLine().ToLower() == "да";
+
+        Console.Write("Использовать буквы большие в пароле? (да/нет): ");
+        bool useUppercaseLetters = Console.ReadLine().ToLower() == "да";
+
+        Console.Write("Использовать специальные символы в пароле? (да/нет): ");
+        bool useSpecialCharacters = Console.ReadLine().ToLower() == "да";
+
+        Console.Write("Введите дополнительные символы (если нет, нажмите Enter): ");
+        string additionalCharacters = Console.ReadLine();
+
+        // Генерация паролей
+        List<string> passwords = GeneratePasswords(numberOfPasswords, passwordLength, useDigits, useLowercaseLetters, useUppercaseLetters, useSpecialCharacters, additionalCharacters);
+
+        // Вывод сгенерированных паролей
+        Console.WriteLine("Сгенерированные пароли:");
+        foreach (string password in passwords)
         {
-            Console.WriteLine("Добро пожаловать в генератор паролей!");
-
-            Console.Write("Введите длину пароля: ");
-            int length = int.Parse(Console.ReadLine());
-
-            Console.Write("Включить заглавные буквы? (да/нет): ");
-            bool includeUpperCase = Console.ReadLine().ToLower() == "да";
-
-            Console.Write("Включить строчные буквы? (да/нет): ");
-            bool includeLowerCase = Console.ReadLine().ToLower() == "да";
-
-            Console.Write("Включить цифры? (да/нет): ");
-            bool includeDigits = Console.ReadLine().ToLower() == "да";
-
-            Console.Write("Включить специальные символы? (да/нет): ");
-            bool includeSpecialChars = Console.ReadLine().ToLower() == "да";
-
-            Console.Write("Введите количество сгенерированных паролей: ");
-            int count = int.Parse(Console.ReadLine());
-
-            List<string> passwords = GeneratePasswords(length, includeUpperCase, includeLowerCase, includeDigits,
-                includeSpecialChars, count);
-
-            Console.WriteLine("Сгенерированные пароли:");
-            foreach (string password in passwords)
-            {
-                Console.WriteLine(password);
-            }
+            Console.WriteLine(password);
         }
 
-        static List<string> GeneratePasswords(int length, bool includeUpperCase, bool includeLowerCase, bool includeDigits,
-            bool includeSpecialChars, int count)
+        Console.ReadLine();
+    }
+
+    static List<string> GeneratePasswords(int numberOfPasswords, int passwordLength, bool useDigits, bool useLowercaseLetters, bool useUppercaseLetters, bool useSpecialCharacters, string additionalCharacters)
+    {
+        if (numberOfPasswords <= 0 || passwordLength <= 0)
         {
-            const string upperCaseLetters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
-            const string lowerCaseLetters = "abcdefghijklmnopqrstuvwxyz";
-            const string digits = "0123456789";
-            const string specialChars = "!@#$%^&*()_+";
+            throw new ArgumentException("Количество паролей и длина пароля должны быть больше нуля.");
+        }
 
+        List<char> characters = new List<char>();
 
-            StringBuilder characters = new StringBuilder();
-            if (includeUpperCase)
-                characters.Append(upperCaseLetters);
-            if (includeLowerCase)
-                characters.Append(lowerCaseLetters);
-            if (includeDigits)
-                characters.Append(digits);
-            if (includeSpecialChars)
-                characters.Append(specialChars);
+        if (useDigits)
+        {
+            characters.AddRange("0123456789");
+        }
 
-            Random random = new Random();
-            List<string> passwords = new List<string>();
+        if (useLowercaseLetters)
+        {
+            characters.AddRange("abcdefghijklmnopqrstuvwxyz");
+        }
 
-            for (int i = 0; i < count; i++)
+        if (useUppercaseLetters)
+        {
+            characters.AddRange("ABCDEFGHIJKLMNOPQRSTUVWXYZ");
+        }
+
+        if (useSpecialCharacters)
+        {
+            characters.AddRange("!\"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~");
+        }
+
+        characters.AddRange(additionalCharacters);
+
+        Random random = new Random();
+        List<string> passwords = new List<string>();
+
+        for (int i = 0; i < numberOfPasswords; i++)
+        {
+            StringBuilder passwordBuilder = new StringBuilder();
+
+            for (int j = 0; j < passwordLength; j++)
             {
-                StringBuilder password = new StringBuilder();
-
-                for (int j = 0; j < length; j++)
-                {
-                    int index = random.Next(characters.Length);
-                    password.Append(characters[index]);
-                }
-
-                passwords.Add(password.ToString());
+                int randomIndex = random.Next(0, characters.Count);
+                passwordBuilder.Append(characters[randomIndex]);
             }
 
-            return passwords;
+            passwords.Add(passwordBuilder.ToString());
         }
+
+        return passwords;
     }
 }

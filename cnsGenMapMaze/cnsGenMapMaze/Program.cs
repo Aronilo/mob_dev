@@ -1,36 +1,118 @@
 ﻿using System;
 
-public class MazeGenerator
+class MazeGenerator
 {
-    public static void GenerateMaze(int height, int width, (int x, int y)? start = null, (int x, int y)? end = null)
+    private const char Wall = '▓';
+    private const char Corridor = ' ';
+    private const char Start = '~';
+    private const char Exit = '$';
+
+    private char[,] maze;
+    private int height;
+    private int width;
+    private Random random;
+
+    public void GenerateMaze(int height, int width, (int, int)? start = null, (int, int)? exit = null)
     {
         if (height <= 0 || width <= 0)
         {
-            throw new ArgumentException("Height and width must be positive numbers");
+            throw new ArgumentException("Высота и ширина игрового поля должны быть больше нуля.");
         }
 
-        char[,] maze = new char[height, width];
+        this.height = height;
+        this.width = width;
+        maze = new char[height, width];
+        random = new Random();
 
-        // Заполняем лабиринт стенами
+        InitializeMaze();
+
+        (int, int) startPoint = start ?? GetRandomPointOnLeftWall();
+        (int, int) exitPoint = exit ?? GetRandomPointOnRightWall();
+
+        maze[startPoint.Item1, startPoint.Item2] = Start;
+        maze[exitPoint.Item1, exitPoint.Item2] = Exit;
+
+        GenerateRecursiveMaze(startPoint.Item1, startPoint.Item2);
+    }
+
+    private void InitializeMaze()
+    {
         for (int i = 0; i < height; i++)
         {
             for (int j = 0; j < width; j++)
             {
-                maze[i, j] = '▓';
+                maze[i, j] = Wall;
+            }
+        }
+    }
+
+    private (int, int) GetRandomPointOnLeftWall()
+    {
+        int y = random.Next(height);
+        return (y, 0);
+    }
+
+    private (int, int) GetRandomPointOnRightWall()
+    {
+        int y = random.Next(height);
+        return (y, width - 1);
+    }
+
+    private void GenerateRecursiveMaze(int x, int y)
+    {
+        maze[x, y] = Corridor;
+
+        int[] directions = { -1, 1 };
+        ShuffleArray(directions);
+
+        foreach (int dx in directions)
+        {
+            int newX = x + dx * 2;
+
+            if (newX >= 0 && newX < height)
+            {
+                if (maze[newX, y] == Wall)
+                {
+                    maze[newX, y] = Corridor;
+                    maze[newX - dx, y] = Corridor;
+                    GenerateRecursiveMaze(newX, y);
+                }
             }
         }
 
-        // Генерируем начальную и конечную точки
-        Random random = new Random();
+        int[] verticalDirections = { -1, 1 };
+        ShuffleArray(verticalDirections);
 
-        (int x, int y) startPoint = start ?? (random.Next(height), 0);
-        (int x, int y) endPoint = end ?? (random.Next(height), width - 1);
+        foreach (int dy in verticalDirections)
+        {
+            int newY = y + dy * 2;
 
-        // Устанавливаем начальную и конечную точки в лабиринте
-        maze[startPoint.x, startPoint.y] = '~';
-        maze[endPoint.x, endPoint.y] = '$';
+            if (newY >= 0 && newY < width)
+            {
+                if (maze[x, newY] == Wall)
+                {
+                    maze[x, newY] = Corridor;
+                    maze[x, newY - dy] = Corridor;
+                    GenerateRecursiveMaze(x, newY);
+                }
+            }
+        }
+    }
 
-        // Выводим лабиринт в консоль
+    private void ShuffleArray(int[] array)
+    {
+        int n = array.Length;
+        while (n > 1)
+        {
+            int k = random.Next(n--);
+            int temp = array[n];
+            array[n] = array[k];
+            array[k] = temp;
+        }
+    }
+
+    public void PrintMaze()
+    {
         for (int i = 0; i < height; i++)
         {
             for (int j = 0; j < width; j++)
@@ -46,17 +128,12 @@ class Program
 {
     static void Main(string[] args)
     {
-        // Пример 1: Лабиринт размером 5x5, начальная и конечная точки выбираются случайно
-        MazeGenerator.GenerateMaze(5, 5);
+        MazeGenerator generator = new MazeGenerator();
 
-        Console.WriteLine();
+        // Генерация лабиринта размером 7x9
+        generator.GenerateMaze(7, 9);
 
-        // Пример 2: Лабиринт размером 10x10, начальная точка (2, 2), конечная точка выбирается случайно
-        MazeGenerator.GenerateMaze(10, 10, (2, 2));
-
-        Console.WriteLine();
-
-        // Пример 3: Лабиринт размером 20x20, начальная точка выбирается случайно, конечная точка (5, 7)
-        MazeGenerator.GenerateMaze(20, 20, null, (5, 7));
+        // Печать лабиринта в консоль
+        generator.PrintMaze();
     }
 }
