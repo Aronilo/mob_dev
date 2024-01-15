@@ -31,7 +31,7 @@ namespace wpfGame11
         Rect catHitBox; // hitbox
 
         int randomNum; // random
-        int gameSpeed = 5; // game speed    
+        int gameSpeed = 0; // game speed    
 
 
         public MainWindow()
@@ -42,7 +42,6 @@ namespace wpfGame11
             speedTimer.Tick += MainSpeedTimer; // timer
             speedTimer.Interval = TimeSpan.FromSeconds(5); // timer
             Width = 800;
-            Height = 500;
 
             Start(); // start game
 
@@ -50,7 +49,8 @@ namespace wpfGame11
 
         private void MainSpeedTimer(object? sender, EventArgs e)
         {
-            gameSpeed+=50;
+            gameSpeed += 1;
+            gameTimer.Interval = TimeSpan.FromMilliseconds(20 - gameSpeed);
         }
 
         private void MainEventTimer(object? sender, EventArgs e)
@@ -83,7 +83,7 @@ namespace wpfGame11
 
                         Canvas.SetTop(x, randomNum + 517);
                         Canvas.SetLeft(x, 800);
-                        score += .5;
+                        score += 0.5;
                     }
 
                     Rect pipeHitBox = new Rect(Canvas.GetLeft(x), Canvas.GetTop(x), x.Width, x.Height);
@@ -102,7 +102,7 @@ namespace wpfGame11
 
                         Canvas.SetTop(x, randomNum);
                         Canvas.SetLeft(x, 800);
-                        score += .5;
+                        score += 0.5;
                     }
 
                     Rect pipeHitBox = new Rect(Canvas.GetLeft(x), Canvas.GetTop(x), x.Width, x.Height);
@@ -112,7 +112,9 @@ namespace wpfGame11
                         End();
                     }
                 }
+
             }
+
 
         }
 
@@ -153,13 +155,19 @@ namespace wpfGame11
             Canvas.SetTop(cat, 190);
 
             gameTimer.Start();
+            speedTimer.Start();
 
+            Canvas.SetLeft(firstTop, 186);
+            Canvas.SetLeft(firstBottom, 186);
+            Canvas.SetLeft(secondTop, 611);
+            Canvas.SetLeft(secondBottom, 611);
         }
 
         private void End()
         {
             gameTimer.Stop();
             speedTimer.Stop();
+            gameSpeed = 0;
             gameOver = true;
             scoreText.Content += " Press R to try again";
 

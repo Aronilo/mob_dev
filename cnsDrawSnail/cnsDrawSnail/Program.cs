@@ -11,8 +11,6 @@ class Program
         Console.WriteLine("Введите высоту улитки:");
         int height = int.Parse(Console.ReadLine());
 
-        Console.WriteLine("Введите направление рисования (0 - по часовой, 1 - против часовой):");
-        int direction = int.Parse(Console.ReadLine());
 
         // Создаем двумерный массив для рисования улитки
         char[,] spiral = new char[height, width];

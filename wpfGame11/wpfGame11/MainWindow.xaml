@@ -5,15 +5,17 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:wpfGame11"
         mc:Ignorable="d"
-        Title="Fly" Height="490" Width="525" ResizeMode="NoResize">
+        Title="Fly" Height="490" Width="805" ResizeMode="NoResize">
     <Canvas Name="PlayingField" Focusable="True" KeyDown="KeyIsDown" KeyUp="KeyIsUp" Background="LightPink">
 
-        <Image Height="390" Width="66" Source="images/pipe.png" Tag="obs1" Canvas.Left="154" Canvas.Top="297" />
-        <Image Height="390" Width="66" Source="images/pipe1.png" Tag="obs2" Canvas.Left="154" Canvas.Top="-277"/>
+        <Image x:Name="firstTop" Height="390" Width="66" Source="images/pipe.png" Tag="obs1" Canvas.Left="186" Canvas.Top="297" HorizontalAlignment="Left" VerticalAlignment="Center" />
+        <Image x:Name="firstBottom" Height="390" Width="66" Source="images/pipe1.png" Tag="obs2" Canvas.Left="186" Canvas.Top="-278"/>
 
         <Image Name="cat" Height="55" Width="69" Source="images/cat.png" Stretch="Fill" Canvas.Left="0" Canvas.Top="190" />
 
-        <Label Name="scoreText" FontSize="22" FontWeight="ExtraBlack" Content="Score: 0" />
+        <Image x:Name="secondTop" Height="390" Width="66" Source="/images/pipe.png" Tag="obs1" Canvas.Left="611" Canvas.Top="371" HorizontalAlignment="Left" VerticalAlignment="Top" />
+        <Image x:Name="secondBottom" Height="390" Width="66" Source="/images/pipe1.png" Tag="obs2" Canvas.Left="611" Canvas.Top="-175" HorizontalAlignment="Left" VerticalAlignment="Center"/>
 
+        <Label Name="scoreText" FontSize="22" FontWeight="ExtraBlack" Content="Score: 0"/>
     </Canvas>
 </Window>

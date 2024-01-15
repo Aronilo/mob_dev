@@ -131,7 +131,7 @@ class Program
         MazeGenerator generator = new MazeGenerator();
 
         // Генерация лабиринта размером 7x9
-        generator.GenerateMaze(7, 9);
+        generator.GenerateMaze(10, 10);
 
         // Печать лабиринта в консоль
         generator.PrintMaze();
